@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.wasm binary
+*.apk binary
+*.zip binary
+*.topocraft binary
+*.png binary
+*.jpg binary

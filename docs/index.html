@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TopoCraft — sculpt, retopologize, unwrap, bake and paint</title>
+  <meta name="description" content="TopoCraft is a free 3D tool to sculpt, retopologize, unwrap, bake and texture-paint models. Runs in the browser, on Windows and on tablets.">
+  <meta name="theme-color" content="#17181c">
+  <meta property="og:title" content="TopoCraft">
+  <meta property="og:description" content="Sculpt, retopologize, unwrap, bake and paint 3D models. In the browser, on desktop and on tablets.">
+  <meta property="og:image" content="assets/texture.jpg">
+  <link rel="icon" href="app/icons/icon-64.png">
+  <style>
+    :root {
+      --bg: #17181c; --panel: #1f2026; --panel2: #262730; --ink: #e8e9ee; --dim: #9a9ea8;
+      --accent: #f09656; --accent2: #f6b37f; --line: rgba(255,255,255,.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); background: rgba(23,24,28,.78); border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; }
+    .brand img { width: 30px; height: 30px; }
+    nav .links { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+    nav .links a { text-decoration: none; color: var(--dim); font-size: 15px; }
+    nav .links a:hover { color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .15s, background .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #1a1a1e; }
+    .btn.primary:hover { background: var(--accent2); }
+    .btn.ghost { border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+    .btn.small { padding: 8px 16px; font-size: 14px; }
+    header.hero { padding: 84px 0 40px; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(240,150,86,.16), transparent 60%); }
+    .hero h1 { font-size: clamp(40px, 7vw, 74px); line-height: 1.02; margin: 0 0 18px; letter-spacing: -1.5px; }
+    .hero h1 span { background: linear-gradient(90deg, var(--accent), #ffd2a8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--dim); font-size: clamp(17px, 2.2vw, 21px); max-width: 680px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .shot { margin: 56px auto 0; max-width: 1060px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+    .shot img { display: block; width: 100%; height: auto; }
+    .pipeline { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 40px 0 0; }
+    .pipeline span { padding: 8px 16px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+    .pipeline span b { color: var(--ink); font-weight: 600; }
+    section { padding: 80px 0; }
+    h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 12px; letter-spacing: -.5px; }
+    .lead { color: var(--dim); max-width: 640px; margin: 0 0 40px; font-size: 18px; }
+    .stage { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; margin: 0 0 88px; }
+    .stage:nth-child(even) .text { order: 2; }
+    .stage .num { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+    .stage h3 { font-size: 28px; margin: 6px 0 12px; }
+    .stage p { color: var(--dim); margin: 0 0 14px; }
+    .stage ul { margin: 0; padding-left: 18px; color: var(--dim); }
+    .stage ul li { margin: 4px 0; }
+    .stage img { width: 100%; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .card h4 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--dim); font-size: 15px; }
+    .card .ico { width: 40px; height: 40px; border-radius: 12px; background: rgba(240,150,86,.14); color: var(--accent); display: grid; place-items: center; font-size: 20px; margin-bottom: 14px; }
+    .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .dl .card { display: flex; flex-direction: column; gap: 14px; }
+    .dl .card p { flex: 1; }
+    .keys { columns: 2; color: var(--dim); font-size: 15px; }
+    .keys b { color: var(--ink); font-weight: 600; }
+    kbd { background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; font: 13px ui-monospace, monospace; color: var(--ink); }
+    footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--dim); font-size: 14px; }
+    footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+    footer .wrap div { margin-left: auto; }
+    @media (max-width: 860px) {
+      .stage { grid-template-columns: 1fr; gap: 24px; }
+      .stage:nth-child(even) .text { order: 0; }
+      .grid, .dl { grid-template-columns: 1fr; }
+      .keys { columns: 1; }
+      nav .links a.hide { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#"><img src="app/icons/icon-64.png" alt="">TopoCraft</a>
+      <div class="links">
+        <a class="hide" href="#features">Features</a>
+        <a class="hide" href="#download">Download</a>
+        <a class="hide" href="#guide">Guide</a>
+        <a class="hide" id="gh" href="#">GitHub</a>
+        <a class="btn primary small" href="app/">Try it</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>From sculpt to <span>painted asset</span>.</h1>
+      <p>TopoCraft sculpts, retopologizes, unwraps, bakes and paints 3D models in one place. It runs in your browser, on Windows and on tablets, with controls made for fingers and pens.</p>
+      <div class="cta">
+        <a class="btn primary" href="app/">Try TopoCraft in the browser →</a>
+        <a class="btn ghost" href="#download">Download</a>
+      </div>
+      <div class="pipeline">
+        <span><b>Sculpt</b> &amp; vertex paint</span><span><b>Retopo</b> quads</span><span><b>Unwrap</b> UVs</span><span><b>Bake</b> maps</span><span><b>Texture</b> PBR layers</span>
+      </div>
+      <div class="shot"><img src="assets/texture.jpg" alt="TopoCraft painting a bat model"></div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Five tabs, one flow.</h2>
+      <p class="lead">Bring in a model, or start from a shape. Each tab hands its result to the next, so a sculpt becomes a game-ready, textured asset without leaving the app.</p>
+
+      <div class="stage">
+        <div class="text">
+          <div class="num">01 · Sculpt</div>
+          <h3>Shape it, then paint it.</h3>
+          <p>Fast brushes on dense meshes, drawn on the GPU.</p>
+          <ul>
+            <li>Draw, Clay, Inflate, Smooth, Grab, Flatten, Pinch, Crease, Layer, Snake Hook, Nudge, Twist</li>
+            <li>Vertex paint for coloured high-poly models; FBX textures become colours on import</li>
+            <li>Masks, mirror and radial symmetry, pen pressure, lazy mouse, dynamic detail</li>
+            <li>Remesh, decimate, subdivide, repair holes and normals, polygon editing</li>
+          </ul>
+        </div>
+        <img src="assets/sculpt.jpg" alt="Sculpt tab" loading="lazy">
+      </div>
+
+      <div class="stage">
+        <div class="text">
+          <div class="num">02 · Retopo</div>
+          <h3>Clean quads, by hand or in one click.</h3>
+          <p>Draw strips and tubes on the surface, or let Auto Retopo build an all-quad mesh you can refine.</p>
+          <ul>
+            <li>Pencil strips that join existing borders, Tube for limbs, Build, Extend</li>
+            <li>Edge loops with live preview, Knife, Fill Hole, Move, Relax brush</li>
+            <li>Points stay on the model; poles are highlighted</li>
+          </ul>
+        </div>
+        <img src="assets/retopo.jpg" alt="Retopo tab" loading="lazy">
+      </div>
+
+      <div class="stage">
+        <div class="text">
+          <div class="num">03 · Unwrap</div>
+          <h3>Seams in, flat islands out.</h3>
+          <p>Mark seams by hand or automatically, flatten, pack, and check stretch with a heatmap.</p>
+        </div>
+        <img src="assets/unwrap.jpg" alt="Unwrap tab" loading="lazy">
+      </div>
+
+      <div class="stage">
+        <div class="text">
+          <div class="num">04 · Bake</div>
+          <h3>Detail and colour onto the low-poly.</h3>
+          <p>Tangent and world normals, colour, ambient occlusion, height, position and curvature, baked on every core. Preview the result lit in real time.</p>
+        </div>
+        <img src="assets/bake.jpg" alt="Bake tab" loading="lazy">
+      </div>
+
+      <div class="stage">
+        <div class="text">
+          <div class="num">05 · Texture</div>
+          <h3>Paint PBR, layer by layer.</h3>
+          <p>Paint colour, roughness, metal and height straight onto the model, across UV seams.</p>
+          <ul>
+            <li>Paint and fill layers, blend modes, painted masks</li>
+            <li>Smart masks: worn edges, cavities, occlusion, dust, dirt, noise</li>
+            <li>Smart materials, image fills projected from three sides</li>
+            <li>Exports base colour, roughness, metallic, AO, ORM, normal and height</li>
+          </ul>
+        </div>
+        <img src="assets/texture.jpg" alt="Texture tab" loading="lazy">
+      </div>
+
+      <div class="grid">
+        <div class="card"><div class="ico">✋</div><h4>Made for touch</h4><p>Big targets, tall sliders, two-finger tap to undo. Touch mode switches on by itself on tablets.</p></div>
+        <div class="card"><div class="ico">⚡</div><h4>GPU fast</h4><p>Depth-tested rendering on WebGPU, WebGL2, DirectX, Vulkan or Metal. Strokes only send what changed.</p></div>
+        <div class="card"><div class="ico">⇄</div><h4>Open formats</h4><p>Import FBX, OBJ and STL. Export OBJ, STL and PNG maps. Save everything in one project file.</p></div>
+        <div class="card"><div class="ico">☁</div><h4>Works offline</h4><p>After the first visit the web app runs without a connection, and can be installed like a native app.</p></div>
+        <div class="card"><div class="ico">⟲</div><h4>Safe to try things</h4><p>Undo and redo everywhere, autosave on desktop, and a sample model to play with.</p></div>
+        <div class="card"><div class="ico">◎</div><h4>One small app</h4><p>No account and no install for the web version. The desktop build is a single file.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" style="background: var(--panel)">
+    <div class="wrap">
+      <h2>Get TopoCraft</h2>
+      <p class="lead">Version 0.1.0. Free to use.</p>
+      <div class="dl">
+        <div class="card"><h4>Web</h4><p>Runs in Chrome, Edge, Firefox and Safari. Install it from the browser menu to use it offline.</p><a class="btn primary small" href="app/">Open the web app</a></div>
+        <div class="card"><h4>Windows</h4><p>Windows 10 or 11, 64-bit. Unzip and run <code>topocraft.exe</code>.</p><a class="btn ghost small rel" href="#">Download for Windows</a></div>
+        <div class="card"><h4>Android</h4><p>Android 8 or newer with WebGL2. Install the APK (allow installs from your browser).</p><a class="btn ghost small rel" href="#">Download the APK</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <h2>Quick guide</h2>
+      <p class="lead">Pick a tab at the top, a tool on the left, and drag on the model. Hover any button to see what it does.</p>
+      <div class="keys">
+        <p><b>Orbit</b> right-drag · one finger on empty space</p>
+        <p><b>Pan</b> middle-drag · two fingers</p>
+        <p><b>Zoom</b> wheel · pinch</p>
+        <p><b>Undo / redo</b> <kbd>Ctrl Z</kbd> / <kbd>Ctrl Y</kbd> · two / three-finger tap</p>
+        <p><b>Tabs</b> <kbd>1</kbd>–<kbd>5</kbd></p>
+        <p><b>Tools</b> letter keys, shown in each tooltip</p>
+        <p><b>Brush size</b> <kbd>[</kbd> <kbd>]</kbd> · the Size slider</p>
+        <p><b>Smooth while sculpting</b> hold <kbd>Shift</kbd></p>
+        <p><b>Invert a brush</b> hold <kbd>Ctrl</kbd></p>
+        <p><b>Mirror</b> <kbd>X</kbd></p>
+        <p><b>Frame the model</b> <kbd>F</kbd></p>
+        <p><b>Front / side / top</b> <kbd>Shift 8</kbd> <kbd>Shift 9</kbd> <kbd>Shift 7</kbd></p>
+        <p><b>Open a model</b> drop FBX, OBJ, STL or a project on the window</p>
+        <p><b>Images for layers</b> drop PNG or JPG in the Texture tab</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>TopoCraft 0.1.0</span>
+      <div><a href="app/">Open the app</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // On GitHub Pages (user.github.io/repo/) point GitHub and download links at the repository.
+    (function () {
+      var host = location.hostname, m = host.match(/^([^.]+)\.github\.io$/);
+      var repo = location.pathname.split("/").filter(Boolean)[0];
+      var gh = document.getElementById("gh");
+      if (m && repo) {
+        var base = "https://github.com/" + m[1] + "/" + repo;
+        gh.href = base;
+        var files = { "Download for Windows": "TopoCraft-v0.1.0-windows-x64.zip", "Download the APK": "TopoCraft-v0.1.0-android.apk" };
+        document.querySelectorAll("a.rel").forEach(function (a) {
+          a.href = base + "/releases/download/v0.1.0/" + files[a.textContent.trim()];
+        });
+      } else {
+        gh.style.display = "none";
+        document.querySelectorAll("a.rel").forEach(function (a) { a.href = "../released/v0.1.0/"; });
+      }
+    })();
+  </script>
+</body>
+</html>

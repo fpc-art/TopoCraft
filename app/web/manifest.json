@@ -1,0 +1,14 @@
+{
+  "name": "TopoCraft",
+  "short_name": "TopoCraft",
+  "description": "Sculpt, retopologize, unwrap, bake and paint 3D models.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#17181c",
+  "theme_color": "#17181c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,13 @@
+# build output
+app/target/
+app/web/pkg/
+android/build/
+
+# private files (signing key and notes)
+_private/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

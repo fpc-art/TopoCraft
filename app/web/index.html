@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#17181c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>TopoCraft</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-64.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #17181c; touch-action: none; }
+    #topocraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; }
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 18px; align-items: center; justify-content: center;
+               color: #e2e4ea; font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; background: radial-gradient(circle at 50% 40%, #2a2b33, #17181c 70%); }
+    #loading img { width: 96px; height: 96px; animation: spin 2.4s ease-in-out infinite; }
+    #loading b { font-size: 22px; letter-spacing: .5px; }
+    #loading small { color: #9a9ea8; }
+    @keyframes spin { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.06); } }
+  </style>
+</head>
+<body>
+  <canvas id="topocraft_canvas"></canvas>
+  <div id="loading">
+    <img src="icons/icon-192.png" alt="">
+    <b>TopoCraft</b>
+    <small id="msg">Loading… the first visit downloads about 15 MB, then it works offline.</small>
+  </div>
+  <script type="module">
+    import init from "./pkg/topocraft.js";
+    init()
+      .then(() => document.getElementById("loading").remove())
+      .catch((e) => {
+        document.getElementById("msg").textContent = "TopoCraft could not start: " + e + ". It needs a browser with WebGPU or WebGL2 (recent Chrome, Edge, Firefox or Safari).";
+      });
+    // keep working offline after the first visit
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  </script>
+</body>
+</html>
