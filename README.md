@@ -55,6 +55,8 @@ Touch mode (☰ menu) makes every control bigger; it turns on by itself on touch
 
 ## Build from source
 
+**Windows, quickest:** double-click `run.bat` and pick *Desktop app*, *Web app* or *Build release packages* (or run `run.bat desktop`, `run.bat web`, `run.bat build`). It needs Rust for the desktop app, Python for the local web app, and Git Bash for building packages.
+
 Requirements: [Rust](https://rustup.rs) (stable), and for the web build `rustup target add wasm32-unknown-unknown` and [wasm-pack](https://rustwasm.github.io/wasm-pack/).
 
 ```bash
